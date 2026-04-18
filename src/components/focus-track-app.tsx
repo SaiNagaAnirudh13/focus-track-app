@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AccessGate } from "@/components/access-gate";
 import { AnalyticsPanel } from "@/components/analytics-panel";
 import { CalendarGrid } from "@/components/calendar-grid";
 import { DayLogsModal } from "@/components/day-logs-modal";
@@ -15,6 +14,7 @@ import { TaskCard } from "@/components/task-card";
 import { TaskForm } from "@/components/task-form";
 import { TaskHistoryModal } from "@/components/task-history-modal";
 import { TaskList } from "@/components/task-list";
+import { useTheme } from "@/components/theme-provider";
 import { Toast } from "@/components/toast";
 import { TrackerModal } from "@/components/tracker-modal";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -23,6 +23,7 @@ import { getLogsForDate, getLogForTaskOnDate, getRecentTaskHistory, wasTaskMisse
 import { Task, TaskStatus } from "@/lib/types";
 
 function FocusTrackContent() {
+  const { theme, toggleTheme } = useTheme();
   const { tasks, logs, view, setView, loading, syncing, error, createTask, updateTask, deleteTask, saveTaskLog } =
     useAppState();
   const { today, scheduledToday, progress, streak, analytics } = useDashboardData();
@@ -106,7 +107,16 @@ function FocusTrackContent() {
   }, [sortedTodayTasks, selectedTaskId, quickAddOpen, modalTask]);
 
   return (
-    <AccessGate>
+    <>
+      <div className="fixed right-4 top-4 z-50">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="min-w-28 rounded-full border border-[var(--border-strong)] bg-[var(--panel)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] shadow-sm transition hover:bg-[var(--panel-2)]"
+        >
+          {theme === "dark" ? "Light Mode" : "Dark Mode"}
+        </button>
+      </div>
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:right-6">
         <button
           type="button"
@@ -295,7 +305,7 @@ function FocusTrackContent() {
       />
 
       <Toast message={toastMessage} />
-    </AccessGate>
+    </>
   );
 }
 
